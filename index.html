@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rock Paper Scissors Game</title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+<!-- LOGIN SECTION -->
+<div id="loginSection">
+    <h1>Login to Play</h1>
+    <div class="login-box">
+        <label>Username:</label>
+        <input type="text" id="username" placeholder="Enter username">
+        <label>Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <button onclick="login()">Login</button>
+    </div>
+</div>
+
+<!-- GAME SECTION -->
+<div id="gameSection" style="display:none;">
+    <h1>Welcome, <span id="playerName"></span>!</h1>
+    <p>Select an option to play against the computer</p>
+
+    <!-- Scoreboard -->
+    <div class="scoreboard">
+        <p>You: <span id="userScore">0</span></p>
+        <p>Computer: <span id="computerScore">0</span></p>
+    </div>
+
+    <!-- Game Buttons with Images -->
+    <div class="buttons">
+        <img src="rock.png" onclick="playGame('Rock')" alt="Rock">
+        <img src="paper.png" onclick="playGame('Paper')" alt="Paper">
+        <img src="scissors.png" onclick="playGame('Scissors')" alt="Scissors">
+    </div>
+
+    <!-- Result Display -->
+    <div class="result">
+        <p id="userChoice"></p>
+        <p id="computerChoice"></p>
+        <h2 id="winner"></h2>
+    </div>
+
+    <!-- Game History Table -->
+    <table id="history">
+        <tr>
+            <th>Round</th>
+            <th>Your Choice</th>
+            <th>Computer Choice</th>
+            <th>Winner</th>
+        </tr>
+    </table>
+
+    <!-- Video Tutorial -->
+    <h3>How to Play</h3>
+    <video width="400" controls>
+      <source src="tutorial.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+       <h3>Rock Paper Scissors Image</h3>
+    </image>
+    <video width="500" controls>
+      <source src="rpss.jpg" alt="rpss image">
+    
+    </image>
+
+    <!-- Reset Button -->
+    <button class="reset" onclick="resetGame()">Reset Game</button>
+    <footer>
+        <p>Created by: BILLY OCHIENG OTIENO | Electrical & Electronic Engineering Student At Machakos University</p>
+    </footer>
+</div>
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+<script>
+    // LOGIN FUNCTION
+    function login() {
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+
+        if (user === "" || pass === "") {
+            alert("Please fill in both fields");
+        } else {
+            document.getElementById("loginSection").style.display = "none"; // hide login
+            document.getElementById("gameSection").style.display = "block"; // show game
+            document.getElementById("playerName").innerText = user;
+        }
+    }
+</script>
+
+</body>
+</html>
